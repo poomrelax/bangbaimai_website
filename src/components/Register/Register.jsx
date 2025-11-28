@@ -8,6 +8,12 @@ function Register() {
     const [password, setpassword] = useState("")
     const [Cpassword, setCpassword] = useState("")
     const [status, setstatus] = useState("")
+    const [ShopeName, setShopeName] = useState("")
+    const [FullName, setFullName] = useState("")
+    const [StatusShope, setStatusShope] = useState("")
+    const [Image, setImage] = useState("")
+    const [Phone, setPhone] = useState("")
+    const [Date, setDate] = useState("")
     const [checkbox, setcheckbox] = useState(false)
 
     const selectStatus = [
@@ -52,7 +58,30 @@ function Register() {
                         <div className={registerstyle.shope}>
                             <h2>setting / ตั้งค่า</h2>
                             <div className={registerstyle.content}>
-                                 
+                            <div className={registerstyle.input}>
+                                <p>Shop name / ชื่อร้านค้า</p>
+                                <input type="text" placeholder='Shop name' onChange={(r) => setShopeName(r.target.value)} />
+                            </div>
+                            <div className={registerstyle.input}>
+                                <p>Full Name / ชื่อ-นามสกุล</p>
+                                <input type="text" placeholder='Full Name' onChange={(r) => setFullName(r.target.value)} />
+                            </div>
+                            <div className={registerstyle.input}>
+                                <p>Image Shope / รูปร้านค้า</p>
+                                <input type="file" placeholder='Image Shope' onChange={(r) => setImage(r.target.value)} />
+                            </div>
+                            <div className={registerstyle.input}>
+                                <p>Phone Number / ชื่อร้านค้า</p>
+                                <input type="number" placeholder='Phone Number' onChange={(r) => setPhone(r.target.value)} />
+                            </div>
+                            <div className={registerstyle.input}>
+                                <p>Date shope / เวลาเปิดขาย (เช่น "08:00 - 17:00")</p>
+                                <input type="text" placeholder='เช่น "08:00 - 17:00"' onChange={(r) => setDate(r.target.value)} />
+                            </div>
+                            <div style={{border: 'none', fontFamily: '"Playpen Sans Thai", cursive', fontSize: '13px',}}>
+                                <p style={{marginBottom: '1rem'}}>status / สถานะร้าน</p>
+                                <input type="checkbox" onChange={(r) => setStatusShope(r.target.value)} style={{padding: '3rem'}}/>
+                            </div>
                             </div>
                         </div>
                         )}

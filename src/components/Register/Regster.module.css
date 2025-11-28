@@ -116,3 +116,13 @@
 .container .register form button:hover{
     background: var(--color2);
 }
+
+.container .register form .shope h2{
+    margin-bottom: 2rem;
+    font-family: "Playpen Sans Thai", cursive;
+    
+}
+
+.container .register form .input input[type="checkbox"]{
+    border: 1px solid red;
+}
