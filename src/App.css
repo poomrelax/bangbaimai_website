@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Playpen+Sans+Thai:wght@100..800&family=Stack+Sans+Text:wght@200..700&display=swap');
+
+.container{
+    width: 100%;
+    min-height: 100vh;
+
+}
+
+
+.container .welcome{
+    position: relative;
+    background: url('https://www.navanurak.in.th/BangBaiMai/route/pic/thumbmuse/4/Thumb_2021-11-07_21-50-15_img_6304.jpg') no-repeat center center;
+    width: 100%;
+    height: 50vh;
+    background-size: cover;
+    /* filter: brightness(.3); */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+
+    & p{
+        color:#fff;
+        position: relative;
+        width: 70%;
+        text-align: center;
+        margin-top: 10px;
+        font-family: "Playpen Sans Thai", cursive;
+    }
+}
+
+.container .welcome::before{
+    content: '';
+    position: absolute;
+    background: rgba(0,0,0,0.5);
+    top: 0; left: 0; right: 0; bottom: 0;
+}
+
+.container .welcome .content-text{
+    /* border:1px solid red; */
+    display: flex;
+    position: absolute;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(200px);
+    opacity: 0;
+    animation: text-o 2s ease-in-out forwards;
+}
+
+.container .welcome .content-text .text {
+    position: relative;
+    color: #fff;
+    display: flex;
+    z-index: 50;
+    font-family: "Playpen Sans Thai", cursive;
+
+    & h1{
+        margin-left: 10px;
+    }
+
+    & h1:nth-child(2){
+        animation: text-b 1.5s forwards;
+        animation-delay: 2s;;
+    }
+    & h1:nth-child(3){
+        animation: text-s 1.5s forwards;
+        animation-delay: 2s;;
+    }
+}
+
+.container .content{
+    margin: 5rem 0;
+    margin-left: 5rem;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.container .content .box{
+    /* border:1px solid red; */
+    box-shadow: 0 0 15px 5px rgba(0,0,0,0.5);
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3rem;
+    padding: 15px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    opacity: 0;
+    animation: view-item 1s ease forwards;
+    /* animation-timeline: view();
+    animation-range: entry 0 cover 40%; */
+    transition: transform .4s ease, box-shadow .7s ease ;
+
+    & img{
+        width: 250px;
+        height: auto;
+        border-radius: 10px;
+    }
+
+    & h1{
+        margin-top: 20px;
+        font-family: "Playpen Sans Thai", cursive;
+        color:rgb(192, 60, 12);
+    }
+
+    & .other h3::after{
+        content: ' >>';
+        /* margin-top: 70px; */
+    }
+}
+
+.container .content .box:hover{
+    transform: translateY(-20px);
+    box-shadow: 0 10px 15px 5px rgba(0,0,0,0.5);
+}
+
+.container .content .box .data{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
+.loadding{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top:0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-family: "Playpen Sans Thai", cursive;
+
+    & h1{
+        margin-top: 1rem;
+    }
+}
+
+/* all animation */
+
+@keyframes text-b {
+    to{
+        color: rgb(40, 255, 40);
+    }
+}
+@keyframes text-s {
+    to{
+        color: rgb(233, 93, 93);
+    }
+}
+@keyframes text-o {
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes view-item {
+    to{ opacity: 1;}
+}
+
+@media screen and (max-width: 360px) {
+    .container .welcome .content-text .text{
+        font-size: 10px;
+    }
+
+    .container .welcome p{
+        font-size: 11px;
+        width: 95%;
+    }
+}

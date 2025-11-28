@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Playpen+Sans+Thai:wght@100..800&family=Stack+Sans+Text:wght@200..700&display=swap');
+
+/* animation */
+
+
+.nav{
+    background: rgb(0, 141, 0);
+    height: 80px;
+    display: flex;
+    /* position: sticky;
+    top: 0; */
+    align-items: center;
+    justify-content: space-between;
+
+    & h1{
+        color: #fff;
+        font-family: "Playpen Sans Thai", cursive;
+        font-size: 25px;
+    }
+
+    & img{
+        /* border: 1px solid red; */
+        height: 150px;
+        width: auto;
+        margin-left: 5px;
+        cursor: pointer;
+    }
+}
+
+.nav .content{
+
+    display: flex;
+    align-items: center;
+    
+    & p{
+        margin-right: 10px;
+        text-decoration: none;
+        color: #fff;
+        font-family: "Playpen Sans Thai", cursive;
+        transition: .3s ease-in-out;
+        cursor: pointer;
+    }
+
+    & p:hover{
+        color: #ffd5b4;
+    }
+
+    & input{
+        margin-right: 20px;
+        padding: 4px 6px;
+        border-radius: 5px;
+        outline: none;
+        border: 3px solid #c0530b;
+    }
+
+    & input::placeholder{
+        color:rgb(0, 141, 0);
+    }
+
+    & button{
+        margin-right: 50px;
+        padding: 5px 10px;
+        background: #fff;
+        border: none;
+        border-radius: 10px;
+        color: rgb(0, 44, 0);
+        font-weight: 600;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        font-size: 16px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: .3s ease-in;
+    }
+
+    & button:hover{
+        background: #c0530b;
+        color: #fff;
+    }
+}
+
+.hamberger {
+  display: inline-block;
+  cursor: pointer;
+  margin-right: 10px;
+  display: none;
+}
+
+.bar1, .bar2, .bar3 {
+  width: 35px;
+  height: 5px;
+  background-color: #fff;
+  margin: 6px 0;
+  transition: 0.4s;
+}
+
+.change{
+  margin-right: 10px;
+  display: none;
+
+}
+
+.change .bar1 {
+  transform: translate(0, 11px) rotate(-45deg);
+}
+
+.change .bar2 {opacity: 0;}
+
+.change .bar3 {
+  transform: translate(0, -11px) rotate(45deg);
+}
+
+.menu{
+    display: none;
+}
+
+
+@media only screen and (max-width: 360px) {
+
+    /* .nav{
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    } */
+
+    .nav .content{
+        display: none;
+    }
+
+    .hamberger{
+        display: block;
+    }
+
+    .change{
+        display: block;
+    }
+
+    .menu{
+    background: rgb(0, 141, 0);
+    max-height: 0;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    transition: max-height .5s ease-in-out;
+
+}
+
+.active{
+    max-height: 300px;
+}
+
+.menu .content{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    & p{
+        margin-bottom: 10px;
+        text-decoration: none;
+        margin-left: 5px;
+        color: #fff;
+        font-family: "Playpen Sans Thai", cursive;
+        transition: .3s ease-in-out;
+    }
+
+    & a:hover{
+        color: #ffd5b4;
+    }
+
+    & input{
+        margin: 20px 0;
+        padding: 5px 8px;
+        border-radius: 5px;
+        margin-left: 5px;
+        outline: none;
+        border: 3px solid #c0530b;
+    }
+
+    & input::placeholder{
+        color:rgb(0, 141, 0);
+    }
+
+    & button{
+        padding: 5px 10px;
+        margin-bottom: 15px;
+        background: #fff;
+        border: none;
+        /* border-radius: 10px; */
+        color: rgb(0, 44, 0);
+        font-weight: 600;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        font-size: 16px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: .3s ease-in;
+    }
+
+    & button:hover{
+        background: #c0530b;
+        color: #fff;
+    }
+}
+}

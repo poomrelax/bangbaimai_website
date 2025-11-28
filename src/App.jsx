@@ -1,0 +1,115 @@
+import React, { useState, useEffect } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from '/vite.svg'
+import './App.css'
+import Nav from './components/Nav/Nav'
+import axios from 'axios'
+import api_ from '../url_data.json'
+import { ClockLoader } from 'react-spinners'
+import { useNavigate } from 'react-router-dom'
+
+function App() {
+
+  const [NavD, setNavD] = useState("ร้านค้าทั้งหมด")
+  const  [Data, setdata] = useState([])
+  const  [loadding, setloadding] = useState(true)
+
+  const api = api_.url_api + "bangbaimai/"
+  const navigate = useNavigate()
+
+  const sendDataNav = async (r) => {
+    // setNavD(r)
+    if(r == 'open') {
+        getdata_open()
+    }else if(r == 'all') {
+      getdata()
+    }
+  }
+
+  const getdata = async () => {
+    setloadding(true)
+    try{
+      await axios.get(api + "store-all").then(r => {
+      // console.log(r.data)
+      setdata(r.data)
+      // console.log(Data)
+    })
+    }catch(err) {
+      console.log(err)
+    }finally{
+      setloadding(false)
+    }
+  }
+  const getdata_open = async () => {
+    setloadding(true)
+    try{
+      await axios.get(api + "store-open").then(r => {
+      // console.log(r.data)
+      setdata(r.data)
+      // console.log(Data)
+    })
+    }catch(err) {
+      console.log(err)
+    }finally{
+      setloadding(false)
+    }
+  }
+
+  useEffect(() =>{
+    getdata()
+  }, [])
+
+  return (
+    <>
+    {loadding && (
+      <div className="loadding">
+        <ClockLoader color="#fff"/>
+        <h1>loadding...</h1>
+      </div>
+    )}
+    <div style={{position: 'sticky', top: 0, zIndex: 1000}}>
+    <Nav sendData={sendDataNav}/>
+    </div>
+      <div className='container'>
+        <div className="welcome">
+          <div className="content-text">
+            <div className="text">
+            <h1>welcome to </h1>
+            <h1>bangbaimai </h1>
+            <h1>store</h1>
+          </div>
+          <p>เว็ปนี้เป็นหนึ่งในวิชาการศึกษาค้นคว้าด้วยตนเอง (Independent Study: IS) เว็ปนี้ใช้สำหรับดูว่าร้านค้าหรือบริการไหนในบางใบไม้เปิดให้บริการบ้าง และสามารถสั่งอาหารหรือจองบริการในร้านค้านั้นๆได้</p>
+          </div>
+        </div>
+        <div className="content">
+          {Data.map((d, index) =>{
+
+            // console.log(d.shope.name)
+
+            return (
+              <>
+                <div className="box" key={index} onClick={() => navigate(`/detail/${d._id}`)}>
+                  {d.shope.map(r => {
+                    return(
+                      <>
+                    <img src={r.image} alt="" />
+                    <h1>{r.shope_name}</h1>
+                    <div className="data" style={{marginTop: '20px'}}>
+                    <div style={{display: 'flex', gap: '10px'}}><h3>สถานะ: </h3>{r.shope_status ? "🟢เปิดให้บริการ" : "⚪ปิดให้บริการ"}</div>
+                    <div style={{display: 'flex', gap: '10px', justifyContent: 'center', alignItems: 'center', marginTop: '10px'}} className='text'><h3>เวลาเปิด: </h3>{r.date}</div>
+                    <div style={{display: 'flex', gap: '10px', color: 'green'}} className='other'><h3 style={{marginTop: '40px'}}>คลิกเพื่อดูรายละเอียด</h3></div>
+                </div>
+                    </>
+                    )
+                  })}
+              </div>
+            </>
+            )
+          })}
+        </div>
+      </div>
+    </>
+  )
+}
+
+export default App
