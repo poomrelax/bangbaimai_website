@@ -7,12 +7,14 @@ import axios from 'axios'
 import api_ from '../url_data.json'
 import { ClockLoader } from 'react-spinners'
 import { useNavigate } from 'react-router-dom'
+import { FaArrowLeft } from "react-icons/fa";
 
 function App() {
 
   const [NavD, setNavD] = useState("ร้านค้าทั้งหมด")
   const  [Data, setdata] = useState([])
   const  [loadding, setloadding] = useState(true)
+  const [OpenSetting, setOpenSetting] = useState(false)
 
   const api = api_.url_api + "bangbaimai/"
   const navigate = useNavigate()
@@ -23,6 +25,8 @@ function App() {
         getdata_open()
     }else if(r == 'all') {
       getdata()
+    }else if(r == 'open-setting') {
+      setOpenSetting(!OpenSetting)
     }
   }
 
@@ -62,11 +66,16 @@ function App() {
   return (
     <>
     {loadding && (
-      <div className="loadding">
+      <div style={{position: 'fixed', width: '100%', height: '100%', top: 0, zIndex: 9999, background: 'rgba(0,0,0,0.5)', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', color: '#fff', fontFamily: '"Playpen Sans Thai", cursive'}}>
         <ClockLoader color="#fff"/>
-        <h1>loadding...</h1>
+        <h1 style={{marginTop: '1rem'}}>loadding...</h1>
       </div>
     )}
+      <div className={`setting ${OpenSetting ? 'open-setting' : ''}`}>
+        <button onClick={() => setOpenSetting(false)}><FaArrowLeft size={20}/></button>
+
+      </div>
+
     <div style={{position: 'sticky', top: 0, zIndex: 1000}}>
     <Nav sendData={sendDataNav}/>
     </div>

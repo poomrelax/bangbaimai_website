@@ -6,6 +6,7 @@ function Nav({ sendData }) {
 
     const navigate = useNavigate();
     const [hambergerS, sethambergerS] = useState(false)
+    const [statusLP, setStatusLP] = useState(false)
 
   return (
     <>
@@ -20,7 +21,17 @@ function Nav({ sendData }) {
                 </form>
                 <p onClick={() => sendData("all")}>ร้านค้าทั้งหมด</p>
                 <p onClick={() => sendData("open")}>ร้านค้าที่เปิดให้บริการ</p>
-                <button onClick={() => {navigate("/login")}}>Login</button>
+                {statusLP ? (
+                    <>
+                        <div className={navstyle.profile}>
+                            <img src="/user.png" onClick={() => sendData("open-setting")}/>
+                        </div>
+                    </>
+                ) : (
+                    <>
+                        <button onClick={() => {navigate("/login")}}>Login</button>
+                    </>
+                )}
             </div>
             <div className={hambergerS ? navstyle.change : navstyle.hamberger} onClick={() => sethambergerS(!hambergerS)}>
                 <div className={navstyle.bar1}></div>
@@ -37,7 +48,15 @@ function Nav({ sendData }) {
                 </form>
                 <p onClick={() => sendData("all")}>ร้านค้าทั้งหมด</p>
                 <p onClick={() => sendData("open")}>ร้านค้าที่เปิดให้บริการ</p>
-                <button onClick={() => {navigate("/login")}}>Login</button>
+                {statusLP ? (
+                    <>
+
+                    </>
+                ) : (
+                    <>
+                        <button onClick={() => {navigate("/login")}}>Login</button>
+                    </>
+                )}
             </div>
         </div>
     </>

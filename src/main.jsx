@@ -3,9 +3,12 @@ import ReactDOM from 'react-dom/client'
 import { createBrowserRouter, RouterProvider, } from "react-router-dom";
 import './index.css'
 import App from './App.jsx'
-import Detail from './components/Nav/detail/Detail.jsx';
+import Detail from './components/detail/Detail.jsx';
 import Login from './components/Login/Login.jsx';
 import Register from './components/Register/Register.jsx';
+import Setting_Shope from './components/Setting_Shope/Setting_Shope.jsx';
+import Add from './components/Setting_Shope/Add/Add.jsx';
+import Edit from './components/Setting_Shope/Edit/Edit.jsx';
 
 const router = createBrowserRouter([
   {
@@ -23,6 +26,18 @@ const router = createBrowserRouter([
   {
     path: "/register",
     element: <Register/>
+  },
+  {
+    path: "/setting-shope",
+    element: <Setting_Shope/>
+  },
+  {
+    path: "/setting-shope/add",
+    element: <Add/>
+  },
+  {
+    path: "/setting-shope/edit/:id",
+    element: <Edit/>
   },
 ])
 

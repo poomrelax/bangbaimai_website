@@ -143,6 +143,31 @@
     }
 }
 
+.setting {
+  position: fixed;
+  z-index: 1001;
+  background: #fff;
+  width: 30%;
+  right: 0;
+  height: 100vh;
+  padding: 10px;
+  transform: translateX(100%);
+  transition: all .5s ease-in-out;
+}
+
+.setting button {
+  transform: scaleX(-1);
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.setting.open-setting {
+  transform: translateX(0);
+}
+
 /* all animation */
 
 @keyframes text-b {

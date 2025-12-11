@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Playpen+Sans+Thai:wght@100..800&family=Stack+Sans+Text:wght@200..700&display=swap');
+
+
+.container{
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    /* justify-content: space-between; */
+}
+
+.container .detail{
+    /* border: 1px solid red; */
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    position: fixed;
+    border-radius: 5px;
+    height: 100vh;
+    width: 25%;
+    display: flex;
+    /* align-items: center; */
+    padding: 1rem;
+    /* justify-content: center; */
+    flex-direction: column;
+    /* object-fit: contain; */
+
+
+    & img{
+        width: auto;
+        height: 50%;
+        border-radius: 5px;
+        object-fit: cover;
+    }
+
+    & p{
+        text-align: center;
+        font-size: 20px;
+        font-family: "Playpen Sans Thai", cursive;
+        margin-top: 1rem;
+        font-weight: 800;
+    }
+
+    & button{
+        text-align: start;
+        margin-bottom: 2rem;
+        background: none;
+        border: none;
+        width: 15%;
+        cursor: pointer;
+    }
+}
+
+.container .detail .name{
+    /* border: 1px solid red; */
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    /* justify-content: center; */
+    font-family: "Playpen Sans Thai", cursive;
+    /* font-size: 1px; */
+
+    & img{
+        height: auto;
+        width: 20%;
+    }
+
+    & p{
+        font-size: 15px;
+        font-weight: 400;
+        text-decoration: underline;
+    }
+}
+
+.container .detail .phone{
+    /* border: 1px solid red; */
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    /* justify-content: center; */
+    font-family: "Playpen Sans Thai", cursive;
+    /* font-size: 1px; */
+
+    & img{
+        height: auto;
+        width: 16%;
+        margin-right: 10px;
+    }
+
+    & p{
+        font-size: 15px;
+        font-weight: 400;
+        /* text-decoration: underline; */
+    }
+}
+.container .detail .date{
+    /* border: 1px solid red; */
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    /* justify-content: center; */
+    font-family: "Playpen Sans Thai", cursive;
+    /* font-size: 1px; */
+
+    & img{
+        height: auto;
+        width: 16%;
+        margin-right: 10px;
+    }
+
+    & p{
+        font-size: 15px;
+        font-weight: 600;
+        /* text-decoration: underline; */
+    }
+}
+
+/* shope */
+
+.container .shope{
+    /* border: 1px solid red; */
+    position: absolute;
+    width: 75%;
+    min-height: 100vh;
+    right: 0;
+}
+
+.container .shope .content{
+    /* border: 1px solid red; */
+    width: 100%;
+    min-height: 100vh;
+    margin-top: 3rem;
+}
+
+.container .shope .content .box{
+    /* border: 1px solid red; */
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    display: flex;
+    /* justify-content: space-between; */
+    margin: 10px;
+    border-radius: 10px;
+    align-items: center;
+    height: 100px;
+    font-family: "Playpen Sans Thai", cursive;
+    padding: 10px;
+    cursor: pointer;
+
+    
+
+}
+
+.container .shope .content .box .data{
+
+    display: flex;
+    /* border: 1px solid red; */
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+
+    & img{
+        height: auto;
+        width: 80px;
+        border-radius: 5px;
+        object-fit: cover;
+    }
+
+    & p{
+        text-decoration: underline;
+    }
+
+    & h3{
+        color: rgb(0, 141, 0);
+    }
+
+    & button{
+        padding: 10px 20px;
+        border: none;
+        color: #fff;
+        background: rgb(0, 141, 0);
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    & input[type="checkbox"] {
+        transform: scale(1.5);
+        cursor: pointer;
+    }
+
+    .edit{
+        opacity: 0;
+        transition: .2s ease;
+        margin-left: 40px;
+    }
+
+    &:hover .edit {
+        opacity: 1;
+    }
+}
+
+.tootle{
+    background: var(--color1);
+    height: 40px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    gap: 40px;
+    /* margin-bottom: 2rem; */
+
+    & input{
+        padding: 10px;
+        margin-left: 20px;
+        transform: scale(1.5);
+        cursor: pointer;
+
+    }
+
+    & .add{
+        color: #fff;
+        background: none;
+        border: none;
+        font-size: 30px;
+        cursor: pointer;
+    }
+}
+
+.tootle .delete{
+    background: none;
+    color: #fff;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.tootle .undelete{
+    background: none;
+    color: #ccc;
+    border: none;
+    cursor: no-drop;
+}

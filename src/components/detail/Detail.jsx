@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react'
 import detailstyle from './Detail.module.css'
 import { useParams, useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import api_ from '../../../../url_data.json'
+import api_ from '../../../url_data.json'
 import { FaArrowLeft } from "react-icons/fa";
-import Basket from '../../Basket/Basket'
+import Basket from '../Basket/Basket'
 
 function Detail() {
 
