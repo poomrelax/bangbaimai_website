@@ -1,0 +1,154 @@
+.nav{
+    /* border: 1px solid red; */
+    width: 100%;
+    height: 50px;
+    background: rgb(0, 141, 0);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    position: fixed;
+    top: 0;
+
+
+    & img {
+        height: auto;
+        width: 100px;
+        object-fit: cover;
+        cursor: pointer;
+    }
+}
+
+.container{
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+.container .content{
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+    padding: 10px;
+    /* border: 1px solid red; */
+    border-radius: 10px;
+    width: 75%;
+    box-shadow: 0px 0px 15px black;
+    overflow: hidden auto;
+    height: 520px;
+    display: flex;
+    flex-direction: column;
+}
+
+.container .content .box{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    align-items: center;
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    padding: 7px;
+    border-radius: 5px;
+    font-family: var(--font);
+    
+
+    & img{
+        width: auto;
+        height: 70px;
+        border-radius: 5px;
+        /* object-fit: cover; */
+    }
+
+    & h3{
+        text-decoration: underline;
+    }
+
+    & p{
+        color: var(--color1);
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    & button{
+        padding: 5px 10px;
+        font-size: 15px;
+        background: red;
+        border: none;
+        border-radius: 5px;
+        color: #fff;
+        cursor: pointer;
+    }
+
+
+}
+
+.container .content .noData{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+    
+
+    & h1{
+        font-weight: 400;
+        color: #4d4d4d;
+        text-decoration: underline;
+    }
+}
+
+.container .content .btn{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 12rem;
+}
+
+.container .content .btn button{
+    width: 75%;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    color: #fff;
+    font-family: var(--font);
+    cursor: pointer;
+    font-size: 17px;
+
+}
+
+.container .content .btn button:nth-child(2){
+    background: var(--color1);
+}
+.container .content .btn button:nth-child(3){
+    background: rgb(184, 0, 0);
+}
+
+.container .content .btn .price{
+    display: flex;
+    /* border: 1px solid red; */
+    width: 75%;
+    align-items: center;
+    justify-content: end;
+    margin-bottom: 15px;
+    gap: 10px;
+    font-family: var(--font);
+}
+
+.container .content .btn .price h1{
+    font-size: 20px;
+    font-weight: 500;
+    text-decoration:  underline;
+}
+
+.container .content .btn .price h1:nth-child(2){
+    color: rgb(0, 134, 0);
+    text-decoration: none;
+    font-weight: 700;
+}
+.container .content .btn .price h1:nth-child(5){
+    color: rgb(0, 134, 0);
+    text-decoration: none;
+    font-weight: 700;
+
+}

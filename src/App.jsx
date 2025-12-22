@@ -8,6 +8,11 @@ import api_ from '../url_data.json'
 import { ClockLoader } from 'react-spinners'
 import { useNavigate } from 'react-router-dom'
 import { FaArrowLeft } from "react-icons/fa";
+import { RiUserSettingsLine } from "react-icons/ri"; //userSetting
+import { IoReceiptOutline } from "react-icons/io5"; //OrDer
+import { IoMdPower } from "react-icons/io"; //logout
+import { TbBrandShopee } from "react-icons/tb"; //shope
+import { SlBasket } from "react-icons/sl";
 
 function App() {
 
@@ -15,9 +20,11 @@ function App() {
   const  [Data, setdata] = useState([])
   const  [loadding, setloadding] = useState(true)
   const [OpenSetting, setOpenSetting] = useState(false)
+  const [StatusUser, setStatusUser] = useState("")
 
   const api = api_.url_api + "bangbaimai/"
   const navigate = useNavigate()
+  const token = localStorage.getItem('_TokenId')
 
   const sendDataNav = async (r) => {
     // setNavD(r)
@@ -28,6 +35,15 @@ function App() {
     }else if(r == 'open-setting') {
       setOpenSetting(!OpenSetting)
     }
+  }
+
+  const checkuesr = async() => {
+    const data = {token: token}
+
+    await axios.post(api + 'checkuser', data).then(r => {
+      // console.log(r.data.statusUser)
+      setStatusUser(r.data.statusUser)
+    })
   }
 
   const getdata = async () => {
@@ -61,6 +77,7 @@ function App() {
 
   useEffect(() =>{
     getdata()
+    checkuesr()
   }, [])
 
   return (
@@ -73,7 +90,29 @@ function App() {
     )}
       <div className={`setting ${OpenSetting ? 'open-setting' : ''}`}>
         <button onClick={() => setOpenSetting(false)}><FaArrowLeft size={20}/></button>
-
+        <div className="menu">
+        <div className="profile">
+          <img src="/user.png"/>
+        </div>
+          <div className="list">
+              {/* <p><RiUserSettingsLine/> ตั้งค่าบัญชี</p> */}
+              
+            {StatusUser == 'people' ? (
+              <>
+              <p onClick={() => navigate('/card')}><SlBasket/> ตะกร้า</p>
+              <p><IoReceiptOutline/> คำสั่งซื้อ</p>
+              </>
+            ) : (
+              <>
+              <p onClick={() => navigate('/order')}><SlBasket/> ออเดอร์</p>
+              <p onClick={() => navigate('/setting-shope')}><TbBrandShopee/> ตั้งค่าร้าน</p>
+              
+              </>
+            )}
+              
+              <p onClick={() => {localStorage.removeItem('_TokenId'); window.location.reload()}}><IoMdPower/> ออกจากระบบ</p>
+          </div>
+        </div>
       </div>
 
     <div style={{position: 'sticky', top: 0, zIndex: 1000}}>

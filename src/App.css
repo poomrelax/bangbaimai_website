@@ -166,6 +166,37 @@
 
 .setting.open-setting {
   transform: translateX(0);
+  box-shadow: 0 0 30px 10px black;
+}
+
+.menu .profile {
+    /* border: 1px solid red; */
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+    
+    & img{
+        width: auto;
+        height: 130px;
+        /* border: 1px solid red; */
+        filter: drop-shadow(0 0 10px rgba(0,0,0,0.5))
+    }
+}
+
+.menu .list{
+    margin-top: 3rem;
+    margin-left: 1rem;
+
+    & p{
+        margin-top: 4rem;
+        font-size: 18px;
+        font-family: var(--font);
+        cursor: pointer;
+    }
+
+    & p:nth-child(3){
+        color: red;
+    }
 }
 
 /* all animation */

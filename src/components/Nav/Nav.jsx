@@ -8,6 +8,16 @@ function Nav({ sendData }) {
     const [hambergerS, sethambergerS] = useState(false)
     const [statusLP, setStatusLP] = useState(false)
 
+    const token = localStorage.getItem('_TokenId')
+
+    useEffect(() => {
+        if(token) {
+            setStatusLP(true)
+        }else{
+            setStatusLP(false)
+        }
+    }, [])
+
   return (
     <>
         <div className={navstyle.nav}>
@@ -17,7 +27,7 @@ function Nav({ sendData }) {
                 <form action="" onSubmit={(e) => {
                     e.preventDefault()
                 }}>
-                    <input type="text" placeholder='ค้นหาอาหาร/ร้านค้า' />
+                    {/* <input type="text" placeholder='ค้นหาอาหาร/ร้านค้า' /> */}
                 </form>
                 <p onClick={() => sendData("all")}>ร้านค้าทั้งหมด</p>
                 <p onClick={() => sendData("open")}>ร้านค้าที่เปิดให้บริการ</p>
@@ -50,7 +60,9 @@ function Nav({ sendData }) {
                 <p onClick={() => sendData("open")}>ร้านค้าที่เปิดให้บริการ</p>
                 {statusLP ? (
                     <>
-
+                        <div className={navstyle.profile}>\
+                            <img src="/user.png" onClick={() => sendData("open-setting")}/>
+                        </div>
                     </>
                 ) : (
                     <>

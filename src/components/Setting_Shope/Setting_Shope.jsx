@@ -33,6 +33,22 @@ function Setting_Shope() {
                 setdeletestatus(false)
             }
         }
+
+        const checkUser = async () => {
+            const data = {
+                token: Token
+            }
+
+            await axios.post(api + "checkuser", data).then(r => {
+                if(r.data.statusUser == 'seller') {
+                    return
+                }else{
+                    alert('คุณไม่ใช้ผู้ค่าขาย')
+                    navigate('/')
+                }
+            })
+
+        }
     
     
         const getdata = async () => {
@@ -90,6 +106,7 @@ function Setting_Shope() {
     
     useEffect(() => {
          getdata()
+         checkUser()
     }, [])
 
     useEffect(() => {
@@ -101,7 +118,7 @@ function Setting_Shope() {
         {loadding && (
       <div style={{position: 'fixed', width: '100%', height: '100%', top: 0, zIndex: 9999, background: 'rgba(0,0,0,0.5)', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', color: '#fff', fontFamily: '"Playpen Sans Thai", cursive'}}>
         <ClockLoader color="#fff"/>
-        <h1 style={{marginTop: '1rem'}}>กำลังลบ / Deleting</h1>
+        <h1 style={{marginTop: '1rem'}}>กำลังโหลด / Loadding</h1>
       </div>
     )}
 

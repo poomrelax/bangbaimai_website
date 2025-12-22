@@ -85,7 +85,11 @@ function Register() {
                 localStorage.setItem('_TokenId', r.data.id)
                 toast.success('สมัครสำเร็จ / register successfully')
                 setTimeout(() => {
-                    navigate('/setting-shope')
+                    if(r == 'seller') {
+                        navigate('/setting-shope')
+                    }else{
+                        navigate('/')
+                    }
                 }, 2000)
             })
             }

@@ -9,6 +9,8 @@ import Register from './components/Register/Register.jsx';
 import Setting_Shope from './components/Setting_Shope/Setting_Shope.jsx';
 import Add from './components/Setting_Shope/Add/Add.jsx';
 import Edit from './components/Setting_Shope/Edit/Edit.jsx';
+import Card from './components/Card/Card.jsx';
+import Order from './components/Order/Order.jsx';
 
 const router = createBrowserRouter([
   {
@@ -38,6 +40,14 @@ const router = createBrowserRouter([
   {
     path: "/setting-shope/edit/:id",
     element: <Edit/>
+  },
+  {
+    path: "/card",
+    element: <Card/>
+  },
+  {
+    path: "/order",
+    element: <Order/>
   },
 ])
 
